@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laser Cutting Design Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 Laser Cutting Design Tool</h1>
+            <p>Generate SVG files for laser cutting using boxes.py</p>
+        </header>
+
+        <div class="content">
+            <div class="sidebar">
+                <h2>Design Type</h2>
+                <select id="boxType" class="form-control">
+                    <option value="">Select a design...</option>
+                    {% for box in box_types %}
+                    <option value="{{ box.name }}">{{ box.name }}</option>
+                    {% endfor %}
+                </select>
+
+                <div id="boxDescription" class="description"></div>
+
+                <h2>Global Settings</h2>
+                <div class="form-group">
+                    <label for="thickness">Material Thickness (mm)</label>
+                    <input type="number" id="thickness" class="form-control" value="3.0" step="0.1" min="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="kerf">Kerf Compensation (mm)</label>
+                    <input type="number" id="kerf" class="form-control" value="0.0" step="0.01" min="0">
+                    <small>Laser beam width offset (0 = no compensation)</small>
+                </div>
+
+                <div id="customParams"></div>
+
+                <button id="generateBtn" class="btn-primary" disabled>Generate SVG</button>
+                <div id="status" class="status"></div>
+            </div>
+
+            <div class="preview">
+                <h2>Preview</h2>
+                <div id="previewArea">
+                    <p class="placeholder">Select a design type to begin</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by <a href="https://github.com/florianfesti/boxes" target="_blank">boxes.py</a></p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
